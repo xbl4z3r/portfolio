@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useState } from "react"
+import Link from "next/link"
 import { siteConfig } from "@/config/site"
 import { Navbar } from "@/components/navbar"
 import { InteractiveHoverButton } from "@/components/magicui/interactive-hover-button"
@@ -93,7 +94,7 @@ const FEATURES = [
   {
     title: "Private & Lightweight",
     description:
-      "No background telemetries, no sluggish ad tracking processes, and no resource-heavy bloatware.",
+      "No ad tracking, opt-out ephemeral diagnostics, opt-in usage summaries, and no resource-heavy bloatware.",
     icon: Shield,
   },
 ]
@@ -434,13 +435,28 @@ export default function SinkPage() {
           </div>
 
           {/* Disclaimer */}
-          <div className="max-w-2xl mx-auto pt-10 text-center text-xs text-zinc-500 dark:text-zinc-500 leading-relaxed">
+          <div className="max-w-2xl mx-auto pt-10 text-center text-xs text-zinc-500 dark:text-zinc-500 leading-relaxed space-y-2">
             <p>
               <strong>Disclaimer:</strong> Sink is an independent, third-party software application
               developed by xbl4z3r. Sink is not affiliated with, maintained, authorized, sponsored,
               or endorsed by Spotify AB or any of its affiliates. All Spotify brand marks, logos,
               and trademarks remain the sole property of Spotify AB.
             </p>
+            <div className="flex items-center justify-center gap-3">
+              <Link
+                href="/sink/privacy"
+                className="hover:text-zinc-900 dark:hover:text-zinc-200 underline underline-offset-4 transition-colors"
+              >
+                Privacy Policy
+              </Link>
+              <span aria-hidden="true">&middot;</span>
+              <Link
+                href="/sink/terms"
+                className="hover:text-zinc-900 dark:hover:text-zinc-200 underline underline-offset-4 transition-colors"
+              >
+                Terms of Use
+              </Link>
+            </div>
           </div>
         </section>
       </main>
