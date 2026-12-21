@@ -51,7 +51,7 @@ const nextConfig = {
   },
   async rewrites() {
     const updateServer = (
-      process.env.UPDATE_SERVER_URL || "https://sink-update-server.vercel.app"
+      process.env.UPDATE_SERVER_URL || "https://sink-admin-server.vercel.app"
     ).replace(/\/+$/, "")
     return {
       beforeFiles: [
